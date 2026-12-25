@@ -21,6 +21,7 @@ where AdMob's crawler looks. So the name is load-bearing; don't rename it.
 | `privacy.html` | Privacy policy — covers every app the studio publishes |
 | `terms.html` | Terms of use — same scope |
 | `app-ads.txt` | AdMob publisher authorisation (must stay at the root) |
+| `sitemap.xml`, `robots.txt` | Page list for search engines; add new pages to the sitemap |
 | `.nojekyll` | Skips GitHub's Jekyll build; these are plain static files |
 
 Keep `privacy.html` and `terms.html` in sync with the copies bundled in each
