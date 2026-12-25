@@ -3,430 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bwatacookie Studio — Mobile games</title>
-<meta name="description" content="Bwatacookie Studio builds fast, hand-tuned arcade games for Android and iOS. Ball Journey, Pixel Breakers and Wordlike.">
-<meta property="og:title" content="Bwatacookie Studio">
-<meta property="og:description" content="Fast, hand-tuned arcade games for mobile.">
+<title>Bwatacookie Studio — mobile games</title>
+<meta name="description" content="Bwatacookie Studio is one person making mobile games: Ball Journey, Wordlike and Pixel Breakers.">
+<meta property="og:title" content="Bwatacookie Studio — mobile games">
+<meta property="og:description" content="Bwatacookie Studio is one person making mobile games: Ball Journey, Wordlike and Pixel Breakers.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="site.css">
-<style>
-  /* Home page only. Tokens, chrome and the document layout are in
-     site.css, shared with the legal pages. */
-/* ---- hero --------------------------------------------------------- */
-  .hero { padding: 104px 0 88px; }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent-2);
-    border: 1px solid rgba(49, 180, 131, 0.3);
-    background: rgba(49, 180, 131, 0.08);
-    border-radius: 999px;
-    padding: 6px 14px;
-  }
-  .pulse {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent-2);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.7); }
-  }
-  h1 {
-    font-size: clamp(2.6rem, 8vw, 4.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    font-weight: 900;
-    margin: 22px 0 0;
-    max-width: 17ch;
-  }
-  h1 em {
-    font-style: normal;
-    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .lede {
-    margin: 24px 0 0;
-    max-width: 52ch;
-    font-size: clamp(1rem, 2.4vw, 1.14rem);
-    color: var(--ink-dim);
-  }
-
-  /* ---- games -------------------------------------------------------- */
-  section { padding: 56px 0; }
-  .games { display: grid; gap: 22px; }
-  @media (min-width: 820px) { .games { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1180px) { .games { grid-template-columns: 1fr 1fr 1fr; } }
-
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: transform 0.28s cubic-bezier(.2,.8,.2,1),
-                border-color 0.28s, box-shadow 0.28s;
-  }
-  .card:hover {
-    transform: translateY(-5px);
-    border-color: #2d4049;
-    box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.9);
-  }
-
-  /* Each game's key art is drawn in CSS/SVG rather than shipped as an
-     image: it stays crisp at any size, costs no request, and can't end up
-     as a broken-image box. */
-  .art {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-  .art svg { width: 100%; height: 100%; display: block; }
-
-  .art-journey { background: linear-gradient(170deg, #15434f 0%, #0b2029 55%, #091318 100%); }
-  .art-breakers { background: linear-gradient(170deg, #2f1b4d 0%, #1a1130 55%, #0d0a18 100%); }
-  .art-wordlike { background: radial-gradient(ellipse 80% 90% at 55% 45%, #6a4de0 0%, #3f2f9c 50%, #1f1750 100%); }
-
-  .card-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
-  .card h3 {
-    margin: 0;
-    font-size: 1.42rem;
-    font-weight: 850;
-    letter-spacing: -0.02em;
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
-  .tag {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-dim);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 4px 9px;
-  }
-  .card p { color: var(--ink-dim); margin: 16px 0 0; font-size: 0.95rem; }
-  .card .spacer { flex: 1; min-height: 20px; }
-
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.86rem;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 11px 17px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    transition: transform 0.16s, filter 0.16s, background 0.16s;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: var(--accent); color: #11150a; }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-ghost { border-color: var(--line); color: var(--ink-dim); }
-  .btn-ghost:hover { border-color: #33464f; color: var(--ink); }
-  .btn[aria-disabled="true"] {
-    background: transparent;
-    border-color: var(--line);
-    color: var(--ink-faint);
-    cursor: default;
-    pointer-events: none;
-  }
-
-  /* ---- studio ------------------------------------------------------- */
-  .studio-grid { display: grid; gap: 28px; }
-  @media (min-width: 760px) { .studio-grid { grid-template-columns: 1.3fr 1fr; } }
-  .studio-grid p { color: var(--ink-dim); margin: 0 0 16px; }
-  .facts { display: grid; gap: 1px; background: var(--line); border-radius: 14px; overflow: hidden; }
-  .fact { background: var(--bg-raised); padding: 18px 20px; }
-  .fact dt {
-    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--ink-faint); margin: 0 0 4px;
-  }
-  .fact dd { margin: 0; font-weight: 650; }
-  .fact dd a { color: var(--accent-2); text-decoration: none; }
-  .fact dd a:hover { text-decoration: underline; }
-</style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top"><span class="dot"></span>Bwatacookie Studio</a>
-    <nav>
-      <a href="#games">Games</a>
-      <a href="#studio" class="hide-sm">Studio</a>
-      <a href="mailto:bwatacookie@gmail.com">Contact</a>
-    </nav>
-  </div>
+<header class="wrap">
+  <a class="brand" href="index.html">bwatacookie</a>
+  <nav>
+    <a href="index.html" aria-current="page">Studio</a>
+    <a href="cv.html">Concept art</a>
+    <a href="premium.html">Premium</a>
+  </nav>
 </header>
 
-<main id="top">
-
-  <div class="wrap hero">
-    <span class="eyebrow"><span class="pulse"></span>Independent studio</span>
-    <h1>Small games,<br><em>tuned to death.</em></h1>
-    <p class="lede">
-      We build small, fast games for Android and iOS — the kind you pick up
-      for one run and put down forty minutes later. Every hazard, every
-      millisecond of feedback is hand-tuned until it feels fair.
-    </p>
+<main class="wrap">
+  <div class="intro-block">
+    <h1>Bwatacookie Studio makes small mobile games.</h1>
+    <p>It is one person in Lyon, France. A game ships when it feels good to play. Progress, coins and settings stay on your device.</p>
   </div>
 
-  <section class="wrap" id="games">
-    <div class="section-head"><h2>Games</h2><div class="rule"></div></div>
-
-    <div class="games">
-
-      <!-- ---------------- Ball Journey ---------------- -->
-      <article class="card">
-        <div class="art art-journey">
-          <svg viewBox="0 0 320 200" role="img" aria-label="Ball Journey key art: a glowing ball threading falling asteroids">
-            <defs>
-              <radialGradient id="bjBall" cx="38%" cy="32%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#9fd8e4"/>
-              </radialGradient>
-              <linearGradient id="bjTrail" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#e2f5f8" stop-opacity="0.45"/>
-                <stop offset="55%" stop-color="#e2f5f8" stop-opacity="0.14"/>
-                <stop offset="100%" stop-color="#e2f5f8" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <!-- corridor walls -->
-            <path d="M0 0 L62 0 L74 44 L56 92 L78 140 L60 200 L0 200 Z" fill="#0d2a36"/>
-            <path d="M320 0 L250 0 L238 48 L258 96 L236 146 L254 200 L320 200 Z" fill="#0d2a36"/>
-            <!-- parallax asteroids -->
-            <polygon points="104,34 122,26 136,38 130,56 110,58 98,46" fill="#567983" opacity="0.5"/>
-            <polygon points="196,118 214,110 226,124 218,142 199,142 189,129" fill="#567983" opacity="0.4"/>
-            <!-- foreground asteroids -->
-            <polygon points="150,54 174,44 192,60 186,84 160,90 142,74" fill="#0a1c26"/>
-            <polygon points="110,128 132,120 146,136 138,158 114,160 102,144" fill="#0a1c26"/>
-            <!-- trail + ball -->
-            <path d="M180 138 L200 138 L192 200 L185 200 Z" fill="url(#bjTrail)"/>
-            <circle cx="190" cy="136" r="11" fill="url(#bjBall)"/>
-            <!-- bonus orb -->
-            <circle cx="244" cy="70" r="6" fill="#eef651"/>
-            <circle cx="244" cy="70" r="13" fill="none" stroke="#eef651" stroke-opacity="0.35" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="card-body">
-          <h3>Ball Journey</h3>
-          <div class="tags">
-            <span class="tag">Arcade</span>
-            <span class="tag">One tap</span>
-            <span class="tag">Endless</span>
-          </div>
-          <p>
-            One tap reverses your ball. That is the whole control scheme — and
-            it is all you get while asteroids rain down, corridors squeeze shut
-            and the screen speeds up around you. Graze a hazard instead of
-            dodging it and your combo multiplier climbs, so the safest run is
-            never the best one.
-          </p>
-          <div class="spacer"></div>
-          <div class="links">
-            <a class="btn btn-primary"
-               href="https://play.google.com/store/apps/details?id=com.games.ball_journey">
-              Google Play
-            </a>
-            <a class="btn btn-ghost" href="privacy.html">Privacy</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------------- Pixel Breakers ---------------- -->
-      <article class="card">
-        <div class="art art-breakers">
-          <!-- shape-rendering=crispEdges keeps the blocks hard-edged at any
-               scale, which is the point of a pixel-art game. No paddle: this
-               is a volley launcher, and the rows descend towards it. -->
-          <svg viewBox="0 0 320 200" shape-rendering="crispEdges" role="img"
-               aria-label="Pixel Breakers key art: a volley of balls fired up into descending rows of bricks">
-            <!-- boss row: full width, no lane through it -->
-            <g fill="#ff7ad9">
-              <rect x="20" y="22" width="56" height="16"/>
-              <rect x="80" y="22" width="56" height="16"/>
-              <rect x="140" y="22" width="56" height="16"/>
-              <rect x="200" y="22" width="56" height="16"/>
-              <rect x="260" y="22" width="40" height="16"/>
-            </g>
-            <!-- normal rows always leave a column open: that is the lane -->
-            <g fill="#c06cff">
-              <rect x="20" y="46" width="56" height="16"/>
-              <rect x="80" y="46" width="56" height="16"/>
-              <rect x="200" y="46" width="56" height="16"/>
-              <rect x="260" y="46" width="40" height="16"/>
-            </g>
-            <g fill="#7a5cff">
-              <rect x="20" y="70" width="56" height="16"/>
-              <rect x="140" y="70" width="56" height="16"/>
-              <rect x="200" y="70" width="56" height="16"/>
-            </g>
-            <g fill="#4ad7e0">
-              <rect x="80" y="94" width="56" height="16"/>
-              <rect x="200" y="94" width="56" height="16"/>
-            </g>
-            <!-- pickups: a coin, and an extra ball -->
-            <rect x="166" y="98" width="8" height="8" fill="#eef651"/>
-            <rect x="110" y="122" width="8" height="8" fill="#ffffff"/>
-            <!-- aim line, and the volley already in flight -->
-            <path d="M160 186 L172 128" stroke="#ffffff" stroke-opacity="0.2"
-                  stroke-width="2" stroke-dasharray="5 6"/>
-            <g fill="#ffffff">
-              <rect x="169" y="130" width="7" height="7"/>
-              <rect x="163" y="146" width="7" height="7"/>
-              <rect x="158" y="162" width="7" height="7"/>
-              <rect x="186" y="150" width="7" height="7" opacity="0.8"/>
-              <rect x="132" y="138" width="7" height="7" opacity="0.6"/>
-            </g>
-            <!-- the launcher line the bricks must never reach -->
-            <path d="M14 190 L306 190" stroke="#4ad7e0" stroke-opacity="0.45"
-                  stroke-width="2" stroke-dasharray="3 5"/>
-            <rect x="153" y="183" width="14" height="7" fill="#4ad7e0"/>
-          </svg>
-        </div>
-        <div class="card-body">
-          <h3>Pixel Breakers</h3>
-          <div class="tags">
-            <span class="tag">Casual</span>
-            <span class="tag">Brick breaker</span>
-            <span class="tag">Pixel art</span>
-          </div>
-          <p>
-            Aim, release, and a whole volley of balls tears up the board,
-            ricocheting until the last one drops. Then every brick shoves down
-            a row &mdash; and if one ever reaches your launcher line, the run is
-            over. The volley keeps growing as you go, so a deep run turns the
-            screen into a storm of bouncing pixels.
-          </p>
-          <div class="spacer"></div>
-          <div class="links">
-            <!-- Still in development (upgrade shop, chests and skins to
-                 come), so there is no listing yet. When there is, the URL is
-                 play.google.com/store/apps/details?id=com.pixelbreakers.game
-                 — swap it in and drop aria-disabled. -->
-            <a class="btn" aria-disabled="true" href="#games">Coming soon</a>
-            <a class="btn btn-ghost" href="privacy.html">Privacy</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ---------------- Wordlike ---------------- -->
-      <article class="card">
-        <div class="art art-wordlike">
-          <svg viewBox="0 0 320 200" role="img" aria-label="Wordlike key art: colored letter tiles spelling WORD above a score goal">
-            <g font-family="'Trebuchet MS', 'Segoe UI', system-ui, sans-serif" font-weight="800" text-anchor="middle">
-              <g transform="rotate(-4 60 96)">
-                <rect x="30" y="76" width="60" height="60" rx="15" fill="#a31e4f"/>
-                <rect x="30" y="68" width="60" height="60" rx="15" fill="#e8366d"/>
-                <text x="60" y="110" font-size="40" fill="#ffffff">W</text>
-              </g>
-              <g transform="rotate(3 115 96)">
-                <rect x="90" y="76" width="50" height="50" rx="13" fill="#c98f0b"/>
-                <rect x="90" y="68" width="50" height="50" rx="13" fill="#ffc93c"/>
-                <text x="115" y="104" font-size="34" fill="#2b2350">O</text>
-              </g>
-              <g transform="rotate(-3 172 90)">
-                <rect x="147" y="70" width="50" height="50" rx="13" fill="#2a8fb5"/>
-                <rect x="147" y="62" width="50" height="50" rx="13" fill="#4cc9f0"/>
-                <text x="172" y="98" font-size="34" fill="#2b2350">R</text>
-              </g>
-              <g transform="rotate(4 229 96)">
-                <rect x="204" y="76" width="50" height="50" rx="13" fill="#1b9a6b"/>
-                <rect x="204" y="68" width="50" height="50" rx="13" fill="#35d49a"/>
-                <text x="229" y="104" font-size="34" fill="#2b2350">D</text>
-              </g>
-            </g>
-            <!-- the score goal: a gauge that is almost full -->
-            <rect x="48" y="156" width="224" height="16" rx="8" fill="#140e2c" fill-opacity="0.6"/>
-            <rect x="48" y="156" width="176" height="16" rx="8" fill="#35d49a"/>
-            <circle cx="262" cy="148" r="9" fill="#ffc93c"/>
-          </svg>
-        </div>
-        <div class="card-body">
-          <h3>Wordlike</h3>
-          <div class="tags">
-            <span class="tag">Word roguelike</span>
-            <span class="tag">English &middot; French</span>
-            <span class="tag">Endless</span>
-          </div>
-          <p>
-            Spell the best word you can on a line of bonus slots and hit the
-            score goal before you run out of plays. Every win grows an endless
-            path with a boss every fifth stop, merchants and chests along the
-            way. Buy relics, engrave your letters and take on the daily
-            challenge, the same for every player.
-          </p>
-          <div class="spacer"></div>
-          <div class="links">
-            <!-- No listing yet. When there is, the URL is
-                 play.google.com/store/apps/details?id=com.wordlike.game
-                 and then swap it in and drop aria-disabled. -->
-            <a class="btn" aria-disabled="true" href="#games">Coming soon</a>
-            <a class="btn btn-ghost" href="privacy.html">Privacy</a>
-          </div>
-        </div>
-      </article>
-
+  <article class="game">
+    <div>
+      <img referrerpolicy="no-referrer" class="icon" src="https://play-lh.googleusercontent.com/_VuIi8Y_g7rTxhZtpofiBTh3V7jJ6PHU_9WJV6T-qfja1RjHCC-eDR_dxmZfM0mRa8b0TvwISBO-K6IMtXOjaQ=s128" width="64" height="64" alt="">
+      <h2>Ball Journey</h2>
+      <p class="meta">Arcade, endless. Flutter and Flame.</p>
+      <p>One tap reverses your ball, and that is the whole control scheme. Asteroids fall, corridors close, the screen speeds up. Graze a hazard instead of dodging it and your combo climbs, so the safest run is never the best one.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.games.ball_journey">Get it on Google Play</a></p>
     </div>
-  </section>
-
-  <section class="wrap" id="studio">
-    <div class="section-head"><h2>Studio</h2><div class="rule"></div></div>
-    <div class="studio-grid">
-      <div>
-        <p>
-          Bwatacookie Studio is a one-person operation making arcade games for
-          Android and iOS. No publishers, no roadmaps written by committee —
-          just small games shipped when they actually feel good to play.
-        </p>
-        <p>
-          Ball Journey is built in Flutter and Flame, Pixel Breakers and
-          Wordlike in Unity &mdash; whichever engine suits the game, rather than one house tool
-          forced onto both. Progress, coins and settings stay on your device.
-        </p>
-      </div>
-      <dl class="facts">
-        <div class="fact">
-          <dt>Platforms</dt>
-          <dd>Android &middot; iOS</dd>
-        </div>
-        <div class="fact">
-          <dt>Built with</dt>
-          <dd>Flutter &middot; Flame &middot; Unity</dd>
-        </div>
-        <div class="fact">
-          <dt>Contact</dt>
-          <dd><a href="mailto:bwatacookie@gmail.com">bwatacookie@gmail.com</a></dd>
-        </div>
-      </dl>
+    <div class="shots" tabindex="0" role="group" aria-label="Ball Journey screenshots">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/NsykATI4_iiEwfJEEImSn5VFkXlnrZZNgFeFGh3ZDsm-bsmAKfJ6aABRScFHYGE2EbeLBE8idGkEyyWCsqjLXg=w360" width="360" height="640" loading="lazy" alt="Ball Journey, screenshot 1">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/dMeKwCMH4yhRj1xFumyx0cCr84dkS__Try1OFqD4H8CYcDKMA8paHXIeEm_-GtySYaLkllwERiAjgwu9ww9W=w360" width="360" height="640" loading="lazy" alt="Ball Journey, screenshot 2">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/DUtGcPJL7_Y0y5x-0jkLtkfkB0Us7My121GN6fWykFghJdjulLBQFqMGfAHbyEydfjW_-a7INqLLiDvLlI1I=w360" width="360" height="640" loading="lazy" alt="Ball Journey, screenshot 3">
     </div>
-  </section>
+  </article>
 
+  <article class="game">
+    <div>
+      <img referrerpolicy="no-referrer" class="icon" src="https://play-lh.googleusercontent.com/N-3QnNBWWAZ3b5md9H9ZU_irJ7pprb8llLVq4xDBXZ734Qyiv2CiXPdjCs6VwncNR-B9PsLKazQ6antCc6my=s128" width="64" height="64" alt="">
+      <h2>Wordlike</h2>
+      <p class="meta">Word roguelike, English and French. Unity.</p>
+      <p>Spell the best word you can on a line of bonus slots and reach the score goal before you run out of plays. The path never ends: a boss every fifth stop, merchants, chests, relics to buy, letters to engrave, and a daily challenge that is the same for everyone.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.wordlike.game">Get it on Google Play</a></p>
+    </div>
+    <div class="shots wide" tabindex="0" role="group" aria-label="Wordlike screenshots">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/QEm1hVDPkOzwG6F5Linh9bZeymNQWQqoJhxFFAFrLste8_epDYZ799f_edSBghxAqjW3sL3QzdPQC432q5ee=w720" width="720" height="405" loading="lazy" alt="Wordlike, screenshot 1">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/7QIkH06AzpCxP8UmzQWlcMb_nXVZPAZ5bdxIaVywNMI1PgmF7gJmBaIBYwTXGP4qwzOAMUzc4cc7HeCZmgItcw=w720" width="720" height="405" loading="lazy" alt="Wordlike, screenshot 2">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/yw-MFOf2B7MlJOTR5rD5IrmiF4H0EvIWiHcDjdrqARiIImtAca9OqUAsGsTczj8gXtvR7KVUm_httKGm8Q2_=w720" width="720" height="405" loading="lazy" alt="Wordlike, screenshot 3">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/ModeBWY3EVONOQL16dqVVPAWJd-Gt_T2xMBWigK265bd4GVm6ujJNZPjEyz5FxVqxJ0C3tAYtggh6zBPh5YP6A=w720" width="720" height="405" loading="lazy" alt="Wordlike, screenshot 4">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/eHKyV_nx5b-9w29OoVlJlDNev2Klfnw_ysBR7C01yeShiPtlsET6k4MPLInDMG0og0ldZAzVk-Sznj4NgjW2g7A=w720" width="720" height="405" loading="lazy" alt="Wordlike, screenshot 5">
+    </div>
+  </article>
+
+  <article class="game">
+    <div>
+      <img referrerpolicy="no-referrer" class="icon" src="https://play-lh.googleusercontent.com/Z__Ip434kejvMdI1BL0Anmw0OSkkeaEQAqoieBku-Wk4aA_KdELmS7Ew3buWT9Eo7DVSmXnbP-JhiEtEXUrcZw=s128" width="64" height="64" alt="">
+      <h2>Pixel Breakers</h2>
+      <p class="meta">Brick breaker, pixel art. Unity.</p>
+      <p>Aim, release, and a volley of balls tears up the board until the last one drops. Then every brick moves down a row. If one reaches your launcher, the run is over.</p>
+      <p><a href="https://play.google.com/store/apps/details?id=com.pixelbreakers.game">Get it on Google Play</a></p>
+    </div>
+    <div class="shots" tabindex="0" role="group" aria-label="Pixel Breakers screenshots">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/otfoR-BAzfN2390JmAtcPOc2pg3-Pn4OUZi_0tgpwBh_l-0MPy-VkUylQjMm6gSRSFZyRBxzGuQsbMlEnUZh=w360" width="360" height="640" loading="lazy" alt="Pixel Breakers, screenshot 1">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/ABtkQCc8UIccrvjseSiHhwshS2PJYOKHUAdTqGw3iG6CO9mju-XuV1p92iZpQ4oKc-FHCafieuI7fHWhX8Tn9Q=w360" width="360" height="640" loading="lazy" alt="Pixel Breakers, screenshot 2">
+      <img referrerpolicy="no-referrer" src="https://play-lh.googleusercontent.com/FHEC2TUv4TmBjSR8fxBaknNGKcDKwzk_zvBFZw_lVIPyXRFNVUFDcv5cafW5cl5_njf3ICoELQX4bMYcVkGo=w360" width="360" height="640" loading="lazy" alt="Pixel Breakers, screenshot 3">
+    </div>
+  </article>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <span>&copy; 2026 Bwatacookie Studio</span>
-    <nav>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
-      <a href="mailto:bwatacookie@gmail.com">Contact</a>
-    </nav>
-  </div>
+<footer class="wrap">
+  <span>&copy; 2026 Bwatacookie Studio</span>
+  <nav>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Use</a>
+    <a href="mailto:bwatacookie@gmail.com">bwatacookie@gmail.com</a>
+  </nav>
 </footer>
 
 </body>

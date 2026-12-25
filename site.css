@@ -1,224 +1,91 @@
-/* ============================================================
-   Bwatacookie Studio — shared design system.
-
-   Everything every page needs: tokens, the page chrome (header,
-   footer, background), and the long-form document layout the legal
-   pages use. Page-specific blocks (the home page's hero, game cards
-   and key art) stay inline in index.html.
-
-   Lives in one file so the three pages can't drift apart — which is
-   exactly what happened when the legal pages carried their own copy
-   of the palette.
-   ============================================================ */
-
-/* ---- tokens ------------------------------------------------ */
+/* Shared by every page. The artwork is the colour; the chrome stays black on white. */
 :root {
-  color-scheme: dark;
-  --ink: #f2f6f8;
-  --ink-dim: #9fb0b8;
-  --ink-faint: #64757e;
-  --bg: #0a0f12;
-  --bg-raised: #111a1f;
-  --line: #1e2b32;
-  --accent: #eef651;        /* Ball Journey's bonus yellow */
-  --accent-2: #31b483;      /* its combo green */
-  --accent-3: #e16565;      /* its spinner red */
-  --radius: 18px;
-  --maxw: 1080px;
+  color-scheme: light;
+  --ink: #161616;
+  --ink-dim: #55534f;
+  --bg: #ffffff;
+  --line: #dddbd6;
+  --accent: #b83a0b;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 * { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont,
-               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
-/* Two soft colour washes behind everything, fixed so the page scrolls
-   over them rather than dragging them along. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(60rem 40rem at 15% -10%, #15434f 0%, transparent 60%),
-    radial-gradient(45rem 35rem at 95% 5%, #2a1f3d 0%, transparent 55%);
-  opacity: 0.85;
-}
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); }
+a:focus-visible, .shots:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+img { max-width: 100%; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
 
-a { color: inherit; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.meta { color: var(--ink-dim); font-size: 0.9rem; }
 
-.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-
-/* ---- header ------------------------------------------------ */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(14px);
-  background: rgba(10, 15, 18, 0.72);
-  border-bottom: 1px solid var(--line);
-}
-.bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 64px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  font-size: 1.02rem;
-}
-.brand .dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(238, 246, 81, 0.16);
-  flex: none;
-}
-nav {
-  display: flex;
-  gap: 22px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-dim);
-}
-nav a { text-decoration: none; transition: color 0.18s; }
-nav a:hover { color: var(--accent); }
-@media (max-width: 560px) { nav a.hide-sm { display: none; } }
-
-/* ---- section heading, shared by home and documents --------- */
-.section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 30px;
-}
-.section-head h2,
-h2.kicker {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  margin: 0;
-}
-.rule { flex: 1; height: 1px; background: var(--line); }
-
-/* ---- long-form document (privacy, terms) ------------------- */
-.doc { padding: 72px 0 96px; max-width: 760px; }
-
-.doc .back {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.86rem;
-  font-weight: 650;
-  color: var(--ink-dim);
-  text-decoration: none;
-  transition: color 0.18s;
-}
-.doc .back:hover { color: var(--accent); }
-
-.doc h1 {
-  font-size: clamp(2rem, 6vw, 2.9rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 900;
-  margin: 26px 0 0;
-}
-
-.doc .updated {
-  margin: 10px 0 0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-/* The opening paragraph carries the document's scope, so it gets a
-   little more presence than the body copy that follows. */
-.doc .intro {
-  margin: 28px 0 0;
-  font-size: 1.05rem;
-  color: var(--ink-dim);
-  padding-left: 18px;
-  border-left: 2px solid var(--accent-2);
-}
-
-.doc h2 {
-  font-size: 1.12rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin: 46px 0 0;
-}
-
-.doc p,
-.doc li { color: var(--ink-dim); }
-.doc p { margin: 12px 0 0; }
-
-.doc ul {
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-}
-.doc ul li {
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 15px 18px;
-  font-size: 0.95rem;
-}
-.doc ul li strong { color: var(--ink); }
-
-.doc a:not(.back) {
-  color: var(--accent-2);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(49, 180, 131, 0.35);
-}
-.doc a:not(.back):hover { border-bottom-color: var(--accent-2); }
-
-/* ---- footer ------------------------------------------------ */
-footer {
-  border-top: 1px solid var(--line);
-  margin-top: 48px;
-  padding: 36px 0 56px;
-}
-.foot {
+/* ---- header and footer ------------------------------------- */
+header.wrap, footer.wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  align-items: center;
+  gap: 12px 24px;
   justify-content: space-between;
-  font-size: 0.86rem;
-  color: var(--ink-faint);
+  align-items: baseline;
 }
-.foot nav { font-size: 0.86rem; }
+header.wrap { padding-top: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); }
+.brand { font: italic 1.5rem var(--serif); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+nav a { text-decoration: none; }
+header nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+footer.wrap { margin-top: 96px; padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-dim); }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001s !important;
-    transition-duration: 0.001s !important;
-  }
-}
+/* ---- studio and premium ------------------------------------ */
+.intro-block { padding: 72px 0 56px; }
+.intro-block h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 18ch; margin: 0 0 20px; }
+.intro-block p { max-width: 56ch; color: var(--ink-dim); margin: 0 0 8px; }
+.later { min-height: 45vh; }
+
+.game { display: grid; gap: 24px; padding: 48px 0; border-top: 1px solid var(--line); }
+.game > * { min-width: 0; }
+@media (min-width: 860px) { .game { grid-template-columns: 320px 1fr; gap: 56px; } }
+.game .icon { border-radius: 14px; }
+.game h2 { font-size: 2rem; margin: 12px 0 4px; }
+.game .meta { margin: 0 0 16px; }
+/* Screenshots keep their own ratio and scroll sideways when they don't fit. */
+.shots { display: flex; gap: 16px; overflow-x: auto; align-items: flex-start; padding-bottom: 8px; scroll-snap-type: x proximity; }
+.shots img { flex: none; width: 210px; height: auto; border-radius: 8px; scroll-snap-align: start; }
+.shots.wide img { width: min(520px, 85%); }
+
+/* ---- concept art CV ---------------------------------------- */
+.cv { display: grid; gap: 40px; padding: 72px 0 56px; }
+@media (min-width: 860px) { .cv { grid-template-columns: 1fr 320px; gap: 96px; } }
+.cv h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 12px; }
+.cv .role { font: 1.3rem/1.45 var(--serif); margin: 0 0 24px; }
+.cv p { max-width: 60ch; }
+.cv dl { margin: 0; align-self: end; }
+.cv dt { font: italic 1rem var(--serif); color: var(--ink-dim); border-top: 1px solid var(--line); padding-top: 10px; }
+.cv dd { margin: 0 0 14px; }
+.work-title { font-size: 2rem; margin: 0; border-top: 1px solid var(--ink); padding-top: 24px; }
+.work-title + p { margin: 4px 0 24px; }
+
+/* Justified rows: each piece is as wide as its ratio asks, never cropped. */
+.gallery { display: flex; flex-wrap: wrap; gap: 32px 16px; }
+.gallery figure { margin: 0; flex: var(--r) 1 calc(var(--r) * 300px); max-width: calc(var(--r) * 460px); }
+.gallery img { display: block; width: 100%; height: auto; }
+.gallery figcaption { margin-top: 8px; font: italic 1rem var(--serif); }
+.gallery figcaption span { color: var(--ink-dim); font-style: normal; font-size: 0.85rem; margin-left: 6px; }
+@media (max-width: 640px) { .gallery figure { flex-basis: 100%; max-width: 100%; } }
+
+/* ---- long-form document (privacy, terms) ------------------- */
+.doc { padding-top: 48px; }
+.doc > * { max-width: 68ch; }
+.doc .back { font-size: 0.9rem; }
+.doc h1 { font-size: clamp(2rem, 6vw, 2.9rem); margin: 24px 0 0; }
+.doc h2 { font-size: 1.45rem; margin: 44px 0 0; }
+.doc .updated { margin: 8px 0 0; font-size: 0.9rem; color: var(--ink-dim); }
+.doc .intro { font: 1.2rem/1.55 var(--serif); margin: 28px 0 0; }
+.doc p { margin: 12px 0 0; }
+.doc li { margin-top: 10px; }

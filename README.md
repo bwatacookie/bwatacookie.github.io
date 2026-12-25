@@ -14,8 +14,10 @@ where AdMob's crawler looks. So the name is load-bearing; don't rename it.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Studio landing page and the game list |
-| `site.css` | Shared design system: tokens, page chrome, document layout |
+| `index.html` | Studio page: the three mobile games |
+| `cv.html` | Concept artist CV and gallery (images served by ArtStation) |
+| `premium.html` | Premium games, placeholder |
+| `site.css` | The only stylesheet, shared by every page |
 | `privacy.html` | Privacy policy — covers every app the studio publishes |
 | `terms.html` | Terms of use — same scope |
 | `app-ads.txt` | AdMob publisher authorisation (must stay at the root) |
@@ -47,16 +49,9 @@ git push -u origin main
 Then in the repo's **Settings → Pages**, set the source to `main` / `/ (root)`.
 The site is live a minute or two later.
 
-## Game art
+## Images
 
-Each game's key art is inline SVG, not an image file — crisp at any size, no
-extra requests, and it can't render as a broken-image box. Replace it with a
-real screenshot whenever you have one worth showing.
-
-## Open items
-
-- `index.html`: the Pixel Breakers and Wordlike store buttons are disabled
-  "Coming soon". Swap in the real store URLs (Wordlike:
-  `com.wordlike.game`) and remove `aria-disabled="true"`.
-- Ball Journey's Play Store link assumes the package id
-  `com.games.ball_journey`; it 404s until the listing is public.
+Nothing is stored in this repo. Game icons and screenshots are served by Google
+Play, artwork by ArtStation. A new artwork does not appear by itself: copy a
+`<figure>` block in `cv.html` and change the link, the image URLs, the size and
+`--r` (width / height).
